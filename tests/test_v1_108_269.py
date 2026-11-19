@@ -345,7 +345,7 @@ class TestMaxSizeReachesTheToolSchema:
                 cfg["compact_schemas"] = before
         for tool in tools:
             if tool.name == name:
-                return tool.inputSchema
+                return tool.input_schema
         raise AssertionError(f"{name} not in the tool list")
 
     @pytest.mark.parametrize("tool_name", ["index_folder", "index_repo"])
