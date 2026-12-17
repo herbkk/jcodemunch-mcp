@@ -34,7 +34,7 @@ def _published_tools():
 def _budget_texts():
     for tool in _published_tools():
         yield tool.name, "description", tool.description or ""
-        props = (tool.inputSchema or {}).get("properties", {})
+        props = (tool.input_schema or {}).get("properties", {})
         budget = props.get("token_budget")
         if budget:
             yield tool.name, "token_budget", budget.get("description", "")

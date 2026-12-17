@@ -5350,7 +5350,7 @@ def _build_tools_list(
     # `_COMPACT_HIDDEN_PROPS`). Rebuilt here on every build, never accumulated.
     _COMPACT_HIDDEN_PROPS.clear()
     for t in all_tools:
-        props = (t.inputSchema or {}).get("properties")
+        props = (t.input_schema or {}).get("properties")
         hide = _COMPACT_STRIP_PARAMS.get(t.name)
         if isinstance(props, dict) and hide:
             kept = {p: dict(props[p]) for p in hide if isinstance(props.get(p), dict)}

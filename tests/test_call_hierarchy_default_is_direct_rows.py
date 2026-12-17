@@ -103,7 +103,7 @@ def test_the_published_schema_states_the_default_it_applies():
         for t in server._build_tools_list(profile_override="full")
         if t.name == "get_call_hierarchy"
     )
-    depth = tool.inputSchema["properties"]["depth"]
+    depth = tool.input_schema["properties"]["depth"]
     assert depth["default"] == 1
     assert "Default 3" not in depth["description"]
     assert "Default 1" in depth["description"]

@@ -32,7 +32,7 @@ def cfg():
 
 def _props(tool_name: str) -> dict:
     tool = next(t for t in server._build_tools_list() if t.name == tool_name)
-    return tool.inputSchema["properties"]
+    return tool.input_schema["properties"]
 
 
 def test_the_default_is_compact():
@@ -62,7 +62,7 @@ def test_the_counter_surface_does_not_read_compact_schemas(cfg):
     names = []
     for compact in (False, True):
         cfg["compact_schemas"] = compact
-        names.append([(t.name, t.description, t.inputSchema) for t in server._build_tools_list()])
+        names.append([(t.name, t.description, t.input_schema) for t in server._build_tools_list()])
     assert names[0] == names[1]
 
 

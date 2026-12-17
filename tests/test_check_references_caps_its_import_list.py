@@ -102,7 +102,7 @@ def test_the_mcp_tool_defaults_to_fifty_and_publishes_it():
     from jcodemunch_mcp import server
 
     tool = next(t for t in server._build_tools_list(surface_override="full") if t.name == "check_references")
-    prop = tool.inputSchema["properties"]["max_import_results"]
+    prop = tool.input_schema["properties"]["max_import_results"]
     assert prop["default"] == 50
     assert "import_references_truncated" in tool.description
     tree = ast.parse(_server_source())

@@ -142,7 +142,7 @@ def test_the_mcp_tool_defaults_to_one_hundred_and_publishes_it():
     from jcodemunch_mcp import server
 
     tool = next(t for t in server._build_tools_list(surface_override="full") if t.name == "get_call_hierarchy")
-    assert tool.inputSchema["properties"]["max_results"]["default"] == 100
+    assert tool.input_schema["properties"]["max_results"]["default"] == 100
     assert "callers_truncated" in tool.description
     tree = ast.parse(_server_source())
     calls = [
