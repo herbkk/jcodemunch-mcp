@@ -47,6 +47,16 @@ async def _call(tool: str, args: dict) -> dict:
     return json.loads(out[0].text)
 
 
+@pytest.fixture(autouse=True)
+def _drop_evidence_receipts():
+    """These calls mint evidence receipts; `list_resources` advertises every
+    receipt this session, so a leftover makes shorter-lived assertions fail."""
+    yield
+    from jcodemunch_mcp.evidence import receipts
+
+    receipts.clear_receipts()
+
+
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
     from jcodemunch_mcp.tools.index_folder import index_folder
